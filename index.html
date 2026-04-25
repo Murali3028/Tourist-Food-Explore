@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tourist Food Explorer</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f4f4f4;
+        }
+
+        /* NAVBAR */
+        nav {
+            width: 100%;
+            height: 70px;
+            background: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .logo {
+            font-size: 34px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #ff7a00;
+        }
+
+        .menu {
+            display: flex;
+            gap: 35px;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: #222;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .menu a:hover {
+            color: #ff7a00;
+        }
+
+        .hero {
+            height: 520px;
+            background: url("https://images.unsplash.com/photo-1521295121783-8a321d551ad2?auto=format&fit=crop&w=1600&q=80");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            padding-left: 70px;
+        }
+
+        .hero-box {
+            width: 520px;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 30px;
+            border-radius: 18px;
+            color: #fff;
+        }
+
+        .hero-box h1 {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .hero-box h1 span {
+            color: #ff8400;
+        }
+
+        .hero-box p {
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+
+        select {
+            width: 100%;
+            padding: 16px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            margin-bottom: 18px;
+        }
+
+        .hero-btn,
+        .green,
+        .back,
+        .map-btn {
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            color: #fff;
+            font-size: 18px;
+        }
+
+        .hero-btn {
+            width: 100%;
+            background: #ff7a00;
+        }
+
+        .green {
+            width: 100%;
+            background: #28a745;
+        }
+
+        .back {
+            background: #222;
+        }
+
+        .map-btn {
+            background: #0d6efd;
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        .section,
+        .page {
+            padding: 60px;
+        }
+
+        .title {
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 40px;
+        }
+
+        .cards,
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .card,
+        .food-card,
+        .feature,
+        .direction-box {
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 5px 14px rgba(0, 0, 0, 0.08);
+        }
+
+        .card img,
+        .food-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .card-content,
+        .food-info,
+        .feature,
+        .direction-box {
+            padding: 18px;
+        }
+
+        .card-content p {
+            color: #ff7a00;
+            font-weight: bold;
+        }
+
+        .features {
+            margin-top: 50px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .direction-box {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .map {
+            height: 300px;
+            background: #ddd;
+            margin-top: 20px;
+            border-radius: 14px;
+        }
+
+        #foods,
+        #direction,
+        #about,
+        #favorites,
+        #contact {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HOME -->
+    <div id="home">
+
+        <nav>
+            <div class="logo">🍴 Tourist Food <span>Explorer</span></div>
+
+            <div class="menu">
+                <a onclick="showHome()">Home</a>
+                <a onclick="showAbout()">About</a>
+                <a onclick="showFavorites()">Favorites</a>
+                <a onclick="showContact()">Contact</a>
+            </div>
+        </nav>
+
+        <section class="hero">
+            <div class="hero-box">
+                <h1>Explore <span>Famous Foods</span><br>From Tourist Destinations</h1>
+                <p>Discover delicious foods from your favorite cities.</p>
+
+                <select>
+                    <option>Select a City</option>
+                    <option>Delhi - Chole Bhature, Jalebi</option>
+                    <option>Mumbai - Vada Pav, Pav Bhaji</option>
+                    <option>Hyderabad - Biryani, Haleem</option>
+                    <option>Chennai - Idli, Dosa</option>
+                    <option>Jaipur - Dal Baati, Ghewar</option>
+                </select>
+
+                <button class="hero-btn" onclick="showFoods()">Explore Foods 🔍</button>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="title">Popular Cities</h2>
+
+            <div class="cards">
+
+                <div class="card" onclick="showFoods()">
+                    <img
+                        src="https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=900&q=80">
+                    <div class="card-content">
+                        <h3>Delhi</h3>
+                        <p>Chole Bhature, Jalebi</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img
+                        src="https://images.unsplash.com/photo-1567157577867-05ccb1388e66?auto=format&fit=crop&w=900&q=80">
+                    <div class="card-content">
+                        <h3>Mumbai</h3>
+                        <p>Vada Pav, Pav Bhaji</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img
+                        src="https://images.unsplash.com/photo-1612862862126-865765df2ded?auto=format&fit=crop&w=900&q=80">
+                    <div class="card-content">
+                        <h3>Hyderabad</h3>
+                        <p>Biryani, Haleem</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="chennai.png">
+                    <div class="card-content">
+                        <h3>Chennai</h3>
+                        <p>Idli, Dosa</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img
+                        src="https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=900&q=80">
+                    <div class="card-content">
+                        <h3>Jaipur</h3>
+                        <p>Dal Baati, Ghewar</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+    <!-- FOOD PAGE -->
+    <div id="foods" class="page">
+
+        <div class="topbar">
+            <button class="back" onclick="showHome()">← Back</button>
+            <h1>Famous Foods</h1>
+        </div>
+
+        <div class="food-grid">
+
+            <div class="food-card">
+                <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=80">
+                <div class="food-info">
+                    <h3>Chole Bhature</h3>
+                    <p>Delhi Famous Food</p>
+                    <button class="green" onclick="showDirection('Delhi')">Get Directions</button>
+                </div>
+            </div>
+
+            <div class="food-card">
+                <img src="seejkh.png">
+                <div class="food-info">
+                    <h3>Seekh Kebabs</h3>
+                    <p>Delhi Famous Food</p>
+                    <button class="green" onclick="showDirection('Delhi')">Get Directions</button>
+                </div>
+            </div>
+
+            <div class="food-card">
+                <img src="mumbaivada.png">
+                <div class="food-info">
+                    <h3>Vada Pav</h3>
+                    <p>Mumbai Famous Food</p>
+                    <button class="green" onclick="showDirection('Mumbai')">Get Directions</button>
+                </div>
+            </div>
+
+            <div class="food-card">
+                <img src="biryani.png">
+                <div class="food-info">
+                    <h3>Hyderabad Biryani</h3>
+                    <p>Hyderabad Famous Food</p>
+                    <button class="green" onclick="showDirection('Hyderabad')">Get Directions</button>
+                </div>
+            </div>
+
+            <div class="food-card">
+                <img src="idli.png">
+                <div class="food-info">
+                    <h3>Idli</h3>
+                    <p>Chennai Famous Food</p>
+                    <button class="green" onclick="showDirection('Chennai')">Get Directions</button>
+                </div>
+            </div>
+
+            <div class="food-card">
+                <img src="ghewar.png">
+                <div class="food-info">
+                    <h3>Ghewar</h3>
+                    <p>Jaipur Famous Food</p>
+                    <button class="green" onclick="showDirection('Jaipur')">Get Directions</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- DIRECTION -->
+    <div id="direction" class="page">
+        <div class="topbar">
+            <button class="back" onclick="showFoods()">← Back</button>
+            <h1>Get Directions</h1>
+        </div>
+
+        <div class="direction-box">
+            <h2 id="cityname">City</h2>
+            <p id="address">Address</p>
+            <div class="map"></div>
+            <button class="map-btn">Open in Google Maps</button>
+        </div>
+    </div>
+
+    <!-- ABOUT -->
+    <div id="about" class="page">
+        <h1 class="title">About Us</h1>
+        <div class="feature">
+            <h3>Tourist Food Explorer</h3>
+            <p>Find famous foods from Indian tourist cities with restaurant directions.</p>
+        </div>
+    </div>
+
+    <!-- FAVORITES -->
+    <div id="favorites" class="page">
+        <h1 class="title">Favorites</h1>
+        <div class="cards">
+
+            <div class="card">
+                <img src="jalebi.png">
+                <div class="card-content">
+                    <h3>Jalebi</h3>
+                    <p>Delhi Favorite</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="mumbaivada.png">
+                <div class="card-content">
+                    <h3>Vada Pav</h3>
+                    <p>Mumbai Favorite</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="biryani.png">
+                <div class="card-content">
+                    <h3>Biryani</h3>
+                    <p>Hyderabad Favorite</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div id="contact" class="page">
+        <h1 class="title">Contact Us</h1>
+        <div class="feature">
+            <p>Email: touristfood@gmail.com</p>
+            <p>Phone: +91 9876543210</p>
+            <p>Location: India</p>
+        </div>
+    </div>
+
+    <script>
+        function hideAll() {
+            document.getElementById("home").style.display = "none";
+            document.getElementById("foods").style.display = "none";
+            document.getElementById("direction").style.display = "none";
+            document.getElementById("about").style.display = "none";
+            document.getElementById("favorites").style.display = "none";
+            document.getElementById("contact").style.display = "none";
+        }
+
+        function showHome() { hideAll(); home.style.display = "block"; }
+        function showFoods() { hideAll(); foods.style.display = "block"; }
+        function showAbout() { hideAll(); about.style.display = "block"; }
+        function showFavorites() { hideAll(); favorites.style.display = "block"; }
+        function showContact() { hideAll(); contact.style.display = "block"; }
+
+        function showDirection(city) {
+            hideAll();
+            direction.style.display = "block";
+
+            document.getElementById("cityname").innerText = city;
+
+            if (city == "Delhi")
+                address.innerText = "Chandni Chowk, Delhi";
+            else if (city == "Mumbai")
+                address.innerText = "Juhu Beach, Mumbai";
+            else if (city == "Hyderabad")
+                address.innerText = "Charminar, Hyderabad";
+            else if (city == "Chennai")
+                address.innerText = "T Nagar, Chennai";
+            else
+                address.innerText = "Pink City, Jaipur";
+        }
+    </script>
+
+</body>
+
+</html>
